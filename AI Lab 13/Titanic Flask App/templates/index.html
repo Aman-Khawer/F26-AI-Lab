@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 420px;
+            max-width: 95%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #19324d;
+            font-size: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #19324d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #315b80;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        .error {
+            margin-top: 20px;
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Titanic Survival Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Passenger Class:</label>
+        <select name="Pclass" required>
+            <option value="">Select Class</option>
+            <option value="1">First Class</option>
+            <option value="2">Second Class</option>
+            <option value="3">Third Class</option>
+        </select>
+
+        <label>Gender:</label>
+        <select name="Sex" required>
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <label>Age:</label>
+        <input type="number" name="Age" min="0" step="any"
+               placeholder="Enter age" required>
+
+        <label>Siblings / Spouses:</label>
+        <input type="number" name="SibSp" min="0"
+               placeholder="Enter number" required>
+
+        <label>Parents / Children:</label>
+        <input type="number" name="Parch" min="0"
+               placeholder="Enter number" required>
+
+        <label>Ticket Fare:</label>
+        <input type="number" name="Fare" min="0" step="any"
+               placeholder="Enter fare" required>
+
+        <label>Port of Embarkation:</label>
+        <select name="Embarked" required>
+            <option value="">Select Port</option>
+            <option value="C">Cherbourg (C)</option>
+            <option value="Q">Queenstown (Q)</option>
+            <option value="S">Southampton (S)</option>
+        </select>
+
+        <button type="submit">Predict Survival</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
